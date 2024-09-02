@@ -9140,6 +9140,10 @@ MSG_HASH(
    "View achievements and related settings."
    )
 MSG_HASH(
+   MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM,
+   "Achievements (Extra)"
+   )
+MSG_HASH(
    MENU_ENUM_SUBLABEL_CHEEVOS_CUSTOM,
    "Unofficial settings for RetroAchievements."
    )
