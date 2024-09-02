@@ -318,6 +318,7 @@ enum settings_list_type
    SETTINGS_LIST_CHEEVOS,
    SETTINGS_LIST_CHEEVOS_APPEARANCE,
    SETTINGS_LIST_CHEEVOS_VISIBILITY,
+   SETTINGS_LIST_CHEEVOS_CUSTOM,
    SETTINGS_LIST_CORE_UPDATER,
    SETTINGS_LIST_NETPLAY,
    SETTINGS_LIST_LAKKA_SERVICES,
@@ -23960,6 +23961,32 @@ static bool setting_append_list(
          END_GROUP(list, list_info, parent_group);
          break;
 #endif
+
+#ifdef HAS_CHEEVOS
+      case SETTINGS_LIST_CHEEVOS_CUSTOM:
+         START_GROUP(list, list_info, &group_info,
+               msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_SETTINGS),
+               parent_group);
+         parent_group = msg_hash_to_str(MENU_ENUM_LABEL_RETRO_ACHIEVEMENTS_SETTINGS);
+         START_SUB_GROUP(list, list_info, "State", &group_info, &subgroup_info, parent_group);
+
+         CONFIG_BOOL(
+               list, list_info,
+               &settings->bools.cheevos_enable,
+               MENU_ENUM_LABEL_CHEEVOS_ENABLE,
+               MENU_ENUM_LABEL_VALUE_CHEEVOS_ENABLE,
+               DEFAULT_CHEEVOS_ENABLE,
+               MENU_ENUM_LABEL_VALUE_OFF,
+               MENU_ENUM_LABEL_VALUE_ON,
+               &group_info,
+               &subgroup_info,
+               parent_group,
+               achievement_hardcore_mode_write_handler, /* re-evaluate whether hardcore is enabled */
+               general_read_handler,
+               SD_FLAG_NONE
+               );
+#endif
+
       case SETTINGS_LIST_NONE:
       default:
          break;
@@ -24098,6 +24125,7 @@ static rarch_setting_t *menu_setting_new_internal(rarch_setting_info_t *list_inf
       SETTINGS_LIST_CHEEVOS,
       SETTINGS_LIST_CHEEVOS_APPEARANCE,
       SETTINGS_LIST_CHEEVOS_VISIBILITY,
+      SETTINGS_LIST_CHEEVOS_CUSTOM,
       SETTINGS_LIST_CORE_UPDATER,
       SETTINGS_LIST_NETPLAY,
       SETTINGS_LIST_LAKKA_SERVICES,

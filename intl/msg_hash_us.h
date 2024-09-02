@@ -9139,6 +9139,10 @@ MSG_HASH(
    MENU_ENUM_SUBLABEL_ACHIEVEMENT_LIST,
    "View achievements and related settings."
    )
+MSG_HASH(
+   MENU_ENUM_SUBLABEL_CHEEVOS_CUSTOM,
+   "Unofficial settings for RetroAchievements."
+   )
 
 /* Quick Menu > Options */
 

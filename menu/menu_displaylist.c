@@ -3862,6 +3862,16 @@ static int menu_displaylist_parse_load_content_settings(
             MENU_SETTING_ACTION, 0, 0, NULL))
             count++;
       }
+      
+      if (settings->bools.cheevos_enable)
+      {
+         if (menu_entries_append(list,
+            msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM),
+            msg_hash_to_str(MENU_ENUM_LABEL_CHEEVOS_CUSTOM),
+            MENU_ENUM_LABEL_CHEEVOS_CUSTOM,
+            MENU_SETTING_ACTION, 0, 0, NULL))
+            count++;
+      }
 #endif
 
 #ifdef HAVE_CHEATS
