@@ -3866,9 +3866,9 @@ static int menu_displaylist_parse_load_content_settings(
       if (settings->bools.cheevos_enable)
       {
          if (menu_entries_append(list,
-            msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM),
-            msg_hash_to_str(MENU_ENUM_LABEL_CHEEVOS_CUSTOM),
-            MENU_ENUM_LABEL_CHEEVOS_CUSTOM,
+            msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA),
+            msg_hash_to_str(MENU_ENUM_LABEL_CHEEVOS_EXTRA),
+            MENU_ENUM_LABEL_CHEEVOS_EXTRA,
             MENU_SETTING_ACTION, 0, 0, NULL))
             count++;
       }
