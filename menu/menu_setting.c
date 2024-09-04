@@ -21987,6 +21987,34 @@ static bool setting_append_list(
          END_GROUP(list, list_info, parent_group);
 #endif
          break;
+      case SETTINGS_LIST_CHEEVOS_EXTRA:
+#ifdef HAVE_CHEEVOS
+         START_GROUP(list, list_info, &group_info,
+            msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_SETTINGS),
+            parent_group);
+         parent_group = msg_hash_to_str(MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS);
+         START_SUB_GROUP(list, list_info, "State", &group_info, &subgroup_info, parent_group);
+
+         CONFIG_BOOL(
+            list, list_info,
+            &settings->bools.cheevos_visibility_account,
+            MENU_ENUM_LABEL_CHEEVOS_VISIBILITY_ACCOUNT,
+            MENU_ENUM_LABEL_VALUE_CHEEVOS_VISIBILITY_ACCOUNT,
+            DEFAULT_CHEEVOS_VISIBILITY_ACCOUNT,
+            MENU_ENUM_LABEL_VALUE_OFF,
+            MENU_ENUM_LABEL_VALUE_ON,
+            &group_info,
+            &subgroup_info,
+            parent_group,
+            general_write_handler,
+            general_read_handler,
+            SD_FLAG_ADVANCED
+         );
+
+         END_SUB_GROUP(list, list_info, parent_group);
+         END_GROUP(list, list_info, parent_group);
+#endif
+         break;
       case SETTINGS_LIST_CORE_UPDATER:
          START_GROUP(list, list_info, &group_info,
                msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CORE_UPDATER_SETTINGS),
@@ -23961,32 +23989,6 @@ static bool setting_append_list(
          END_GROUP(list, list_info, parent_group);
          break;
 #endif
-
-#ifdef HAS_CHEEVOS
-      case SETTINGS_LIST_CHEEVOS_EXTRA:
-         START_GROUP(list, list_info, &group_info,
-               msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_SETTINGS),
-               parent_group);
-         parent_group = msg_hash_to_str(MENU_ENUM_LABEL_RETRO_ACHIEVEMENTS_SETTINGS);
-         START_SUB_GROUP(list, list_info, "State", &group_info, &subgroup_info, parent_group);
-
-         CONFIG_BOOL(
-               list, list_info,
-               &settings->bools.cheevos_enable,
-               MENU_ENUM_LABEL_CHEEVOS_ENABLE,
-               MENU_ENUM_LABEL_VALUE_CHEEVOS_ENABLE,
-               DEFAULT_CHEEVOS_ENABLE,
-               MENU_ENUM_LABEL_VALUE_OFF,
-               MENU_ENUM_LABEL_VALUE_ON,
-               &group_info,
-               &subgroup_info,
-               parent_group,
-               achievement_hardcore_mode_write_handler, /* re-evaluate whether hardcore is enabled */
-               general_read_handler,
-               SD_FLAG_NONE
-               );
-#endif
-
       case SETTINGS_LIST_NONE:
       default:
          break;

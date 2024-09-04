@@ -58,6 +58,10 @@ MSG_HASH(
    "achievement_list_hardcore"
    )
 MSG_HASH(
+   MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS,
+   "cheevos_extra_settings"
+   )
+MSG_HASH(
    MENU_ENUM_LABEL_ADD_CONTENT_LIST,
    "add_content"
    )

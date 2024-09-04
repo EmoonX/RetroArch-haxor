@@ -637,6 +637,7 @@ DEFAULT_TITLE_MACRO(action_get_logging_settings_list,           MENU_ENUM_LABEL_
 DEFAULT_TITLE_MACRO(action_get_frame_throttle_settings_list,    MENU_ENUM_LABEL_VALUE_FRAME_THROTTLE_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_frame_time_counter_settings_list, MENU_ENUM_LABEL_VALUE_FRAME_TIME_COUNTER_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_rewind_settings_list,            MENU_ENUM_LABEL_VALUE_REWIND_SETTINGS)
+DEFAULT_TITLE_MACRO(action_get_cheevos_extra_settings_list,     MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_cheat_details_settings_list,     MENU_ENUM_LABEL_VALUE_CHEAT_DETAILS_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_cheat_search_settings_list,      MENU_ENUM_LABEL_VALUE_CHEAT_SEARCH_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_onscreen_display_settings_list,  MENU_ENUM_LABEL_VALUE_ONSCREEN_DISPLAY_SETTINGS)
@@ -770,6 +771,7 @@ DEFAULT_TITLE_COPY_MACRO(action_get_title_help,                   MENU_ENUM_LABE
 DEFAULT_TITLE_COPY_MACRO(action_get_title_input_settings,         MENU_ENUM_LABEL_VALUE_INPUT_SETTINGS)
 #ifdef HAVE_CHEEVOS
 DEFAULT_TITLE_COPY_MACRO(action_get_title_cheevos_list,           MENU_ENUM_LABEL_VALUE_ACHIEVEMENT_LIST)
+DEFAULT_TITLE_COPY_MACRO(action_get_title_cheevos_extra_settings, MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_SETTINGS)
 #endif
 DEFAULT_TITLE_COPY_MACRO(action_get_title_video_shader_parameters,MENU_ENUM_LABEL_VALUE_VIDEO_SHADER_PARAMETERS)
 DEFAULT_TITLE_COPY_MACRO(action_get_title_video_shader_preset_parameters,MENU_ENUM_LABEL_VALUE_VIDEO_SHADER_PRESET_PARAMETERS)
@@ -1002,6 +1004,7 @@ static int menu_cbs_init_bind_title_compare_label(menu_file_list_cbs_t *cbs,
       {MENU_ENUM_LABEL_DEFERRED_FRAME_TIME_COUNTER_SETTINGS_LIST,     action_get_frame_time_counter_settings_list },
       {MENU_ENUM_LABEL_DEFERRED_FRAME_THROTTLE_SETTINGS_LIST,         action_get_frame_throttle_settings_list},
       {MENU_ENUM_LABEL_DEFERRED_REWIND_SETTINGS_LIST,                 action_get_rewind_settings_list},
+      {MENU_ENUM_LABEL_DEFERRED_CHEEVOS_EXTRA_SETTINGS_LIST,          action_get_cheevos_extra_settings_list},
       {MENU_ENUM_LABEL_DEFERRED_CHEAT_DETAILS_SETTINGS_LIST,          action_get_cheat_details_settings_list},
       {MENU_ENUM_LABEL_DEFERRED_CHEAT_SEARCH_SETTINGS_LIST,           action_get_cheat_search_settings_list},
       {MENU_ENUM_LABEL_DEFERRED_ONSCREEN_DISPLAY_SETTINGS_LIST,       action_get_onscreen_display_settings_list},
@@ -1262,6 +1265,8 @@ static int menu_cbs_init_bind_title_compare_label(menu_file_list_cbs_t *cbs,
          action_get_title_achievement_pause_menu},
       {MENU_ENUM_LABEL_ACHIEVEMENT_LIST,
          action_get_title_cheevos_list},
+      {MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS,
+         action_get_title_cheevos_extra_settings},
 #endif
       {MENU_ENUM_LABEL_VIDEO_SHADER_PARAMETERS,
          action_get_title_video_shader_parameters},
@@ -1616,6 +1621,9 @@ static int menu_cbs_init_bind_title_compare_label(menu_file_list_cbs_t *cbs,
             break;
          case MENU_ENUM_LABEL_DEFERRED_REWIND_SETTINGS_LIST:
             BIND_ACTION_GET_TITLE(cbs, action_get_rewind_settings_list);
+            break;
+         case MENU_ENUM_LABEL_DEFERRED_CHEEVOS_EXTRA_SETTINGS_LIST:
+            BIND_ACTION_GET_TITLE(cbs, action_get_cheevos_extra_settings_list);
             break;
          case MENU_ENUM_LABEL_DEFERRED_CHEAT_DETAILS_SETTINGS_LIST:
             BIND_ACTION_GET_TITLE(cbs, action_get_cheat_details_settings_list);
