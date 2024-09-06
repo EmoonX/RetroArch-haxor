@@ -11263,6 +11263,43 @@ unsigned menu_displaylist_build_list(
             }
          }
          break;
+      case DISPLAYLIST_CHEEVOS_EXTRA_SETTINGS_LIST:
+         {
+            bool rewind_enable            = settings->bools.rewind_enable;
+            menu_displaylist_build_info_selective_t build_list[] = {
+               {MENU_ENUM_LABEL_REWIND_ENABLE,           PARSE_ONLY_BOOL, true},
+               {MENU_ENUM_LABEL_REWIND_GRANULARITY,      PARSE_ONLY_UINT, false},
+               {MENU_ENUM_LABEL_REWIND_BUFFER_SIZE,      PARSE_ONLY_SIZE, false},
+               {MENU_ENUM_LABEL_REWIND_BUFFER_SIZE_STEP, PARSE_ONLY_UINT, false},
+            };
+
+            for (i = 0; i < ARRAY_SIZE(build_list); i++)
+            {
+               switch (build_list[i].enum_idx)
+               {
+                  case MENU_ENUM_LABEL_REWIND_GRANULARITY:
+                  case MENU_ENUM_LABEL_REWIND_BUFFER_SIZE:
+                  case MENU_ENUM_LABEL_REWIND_BUFFER_SIZE_STEP:
+                     if (rewind_enable)
+                        build_list[i].checked = true;
+                     break;
+                  default:
+                     break;
+               }
+            }
+
+            for (i = 0; i < ARRAY_SIZE(build_list); i++)
+            {
+               if (!build_list[i].checked && !include_everything)
+                  continue;
+
+               if (MENU_DISPLAYLIST_PARSE_SETTINGS_ENUM(list,
+                        build_list[i].enum_idx,  build_list[i].parse_type,
+                        false) == 0)
+                  count++;
+            }
+         }
+         break;
       case DISPLAYLIST_FRAME_THROTTLE_SETTINGS_LIST:
          {
 #ifdef HAVE_REWIND
@@ -14100,6 +14137,7 @@ bool menu_displaylist_ctl(enum menu_displaylist_ctl_state type,
          case DISPLAYLIST_LOGGING_SETTINGS_LIST:
          case DISPLAYLIST_FRAME_THROTTLE_SETTINGS_LIST:
          case DISPLAYLIST_REWIND_SETTINGS_LIST:
+         case DISPLAYLIST_CHEEVOS_EXTRA_SETTINGS_LIST:
          case DISPLAYLIST_DIRECTORY_SETTINGS_LIST:
          case DISPLAYLIST_CONFIGURATION_SETTINGS_LIST:
          case DISPLAYLIST_CORE_SETTINGS_LIST:

@@ -58,10 +58,6 @@ MSG_HASH(
    "achievement_list_hardcore"
    )
 MSG_HASH(
-   MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS,
-   "cheevos_extra_settings"
-   )
-MSG_HASH(
    MENU_ENUM_LABEL_ADD_CONTENT_LIST,
    "add_content"
    )
@@ -1414,6 +1410,10 @@ MSG_HASH(
 MSG_HASH(
    MENU_ENUM_LABEL_DEFERRED_REWIND_SETTINGS_LIST,
    "deferred_rewind_settings_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_CHEEVOS_EXTRA_SETTINGS_LIST,
+   "deferred_cheevos_extra_settings_list"
    )
 MSG_HASH(
    MENU_ENUM_LABEL_DEFERRED_CHEAT_DETAILS_SETTINGS_LIST,
@@ -3425,6 +3425,10 @@ MSG_HASH(
 MSG_HASH(
    MENU_ENUM_LABEL_REWIND_SETTINGS,
    "rewind_settings"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS,
+   "cheevos_extra_settings"
    )
 MSG_HASH(
    MENU_ENUM_LABEL_FRAME_TIME_COUNTER_SETTINGS,

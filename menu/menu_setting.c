@@ -10354,6 +10354,14 @@ static bool setting_append_list(
                &group_info,
                &subgroup_info,
                parent_group);
+         
+         CONFIG_ACTION(
+               list, list_info,
+               MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS,
+               MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_SETTINGS,
+               &group_info,
+               &subgroup_info,
+               parent_group);
 
          CONFIG_ACTION(
                list, list_info,
@@ -21989,27 +21997,80 @@ static bool setting_append_list(
          break;
       case SETTINGS_LIST_CHEEVOS_EXTRA:
 #ifdef HAVE_CHEEVOS
-         START_GROUP(list, list_info, &group_info,
-            msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_SETTINGS),
-            parent_group);
+         START_GROUP(list, list_info, &group_info, msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_SETTINGS), parent_group);
+
          parent_group = msg_hash_to_str(MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS);
+
          START_SUB_GROUP(list, list_info, "State", &group_info, &subgroup_info, parent_group);
 
          CONFIG_BOOL(
-            list, list_info,
-            &settings->bools.cheevos_visibility_account,
-            MENU_ENUM_LABEL_CHEEVOS_VISIBILITY_ACCOUNT,
-            MENU_ENUM_LABEL_VALUE_CHEEVOS_VISIBILITY_ACCOUNT,
-            DEFAULT_CHEEVOS_VISIBILITY_ACCOUNT,
-            MENU_ENUM_LABEL_VALUE_OFF,
-            MENU_ENUM_LABEL_VALUE_ON,
-            &group_info,
-            &subgroup_info,
-            parent_group,
-            general_write_handler,
-            general_read_handler,
-            SD_FLAG_ADVANCED
-         );
+               list, list_info,
+               &settings->bools.rewind_enable,
+               MENU_ENUM_LABEL_REWIND_ENABLE,
+               MENU_ENUM_LABEL_VALUE_REWIND_ENABLE,
+               DEFAULT_REWIND_ENABLE,
+               MENU_ENUM_LABEL_VALUE_OFF,
+               MENU_ENUM_LABEL_VALUE_ON,
+               &group_info,
+               &subgroup_info,
+               parent_group,
+               general_write_handler,
+               general_read_handler,
+               SD_FLAG_CMD_APPLY_AUTO);
+         (*list)[list_info->index - 1].action_ok     = &setting_bool_action_left_with_refresh;
+         (*list)[list_info->index - 1].action_left   = &setting_bool_action_left_with_refresh;
+         (*list)[list_info->index - 1].action_right  = &setting_bool_action_right_with_refresh;
+         MENU_SETTINGS_LIST_CURRENT_ADD_CMD(list, list_info, CMD_EVENT_REWIND_TOGGLE);
+
+            CONFIG_UINT(
+                  list, list_info,
+                  &settings->uints.rewind_granularity,
+                  MENU_ENUM_LABEL_REWIND_GRANULARITY,
+                  MENU_ENUM_LABEL_VALUE_REWIND_GRANULARITY,
+                  DEFAULT_REWIND_GRANULARITY,
+                  &group_info,
+                  &subgroup_info,
+                  parent_group,
+                  general_write_handler,
+                  general_read_handler);
+            (*list)[list_info->index - 1].action_ok     = &setting_action_ok_uint;
+            (*list)[list_info->index - 1].offset_by     = 1;
+            menu_settings_list_current_add_range(list, list_info, 1, 32768, 1, true, true);
+
+            CONFIG_SIZE(
+                  list, list_info,
+                  &settings->sizes.rewind_buffer_size,
+                  MENU_ENUM_LABEL_REWIND_BUFFER_SIZE,
+                  MENU_ENUM_LABEL_VALUE_REWIND_BUFFER_SIZE,
+                  DEFAULT_REWIND_BUFFER_SIZE,
+                  &group_info,
+                  &subgroup_info,
+                  parent_group,
+                  general_write_handler,
+                  general_read_handler,
+                  &setting_get_string_representation_size_in_mb);
+            menu_settings_list_current_add_range(list,
+			    list_info,
+			    1024 * 1024,
+			    1024 * 1024 * 1024,
+			    settings->uints.rewind_buffer_size_step * 1024 * 1024,
+			    true,
+			    true);
+
+            CONFIG_UINT(
+                  list, list_info,
+                  &settings->uints.rewind_buffer_size_step,
+                  MENU_ENUM_LABEL_REWIND_BUFFER_SIZE_STEP,
+                  MENU_ENUM_LABEL_VALUE_REWIND_BUFFER_SIZE_STEP,
+                  DEFAULT_REWIND_BUFFER_SIZE_STEP,
+                  &group_info,
+                  &subgroup_info,
+                  parent_group,
+                  general_write_handler,
+                  general_read_handler);
+            (*list)[list_info->index - 1].action_ok     = &setting_action_ok_uint;
+            (*list)[list_info->index - 1].offset_by     = 1;
+            menu_settings_list_current_add_range(list, list_info, 1, 100, 1, true, true);
 
          END_SUB_GROUP(list, list_info, parent_group);
          END_GROUP(list, list_info, parent_group);

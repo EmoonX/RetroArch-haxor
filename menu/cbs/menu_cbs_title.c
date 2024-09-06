@@ -637,7 +637,7 @@ DEFAULT_TITLE_MACRO(action_get_logging_settings_list,           MENU_ENUM_LABEL_
 DEFAULT_TITLE_MACRO(action_get_frame_throttle_settings_list,    MENU_ENUM_LABEL_VALUE_FRAME_THROTTLE_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_frame_time_counter_settings_list, MENU_ENUM_LABEL_VALUE_FRAME_TIME_COUNTER_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_rewind_settings_list,            MENU_ENUM_LABEL_VALUE_REWIND_SETTINGS)
-DEFAULT_TITLE_MACRO(action_get_cheevos_extra_settings_list,     MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS)
+DEFAULT_TITLE_MACRO(action_get_cheevos_extra_settings_list,     MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_cheat_details_settings_list,     MENU_ENUM_LABEL_VALUE_CHEAT_DETAILS_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_cheat_search_settings_list,      MENU_ENUM_LABEL_VALUE_CHEAT_SEARCH_SETTINGS)
 DEFAULT_TITLE_MACRO(action_get_onscreen_display_settings_list,  MENU_ENUM_LABEL_VALUE_ONSCREEN_DISPLAY_SETTINGS)
