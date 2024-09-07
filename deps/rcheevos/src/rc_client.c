@@ -11,7 +11,10 @@
 
 #include "rcheevos/rc_internal.h"
 
+#include "configuration.h"
+
 #include <stdarg.h>
+#include <stdio.h>
 
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -2127,6 +2130,7 @@ static void rc_client_identify_game_callback(const rc_api_server_response_t* ser
   rc_client_load_state_t* load_state = (rc_client_load_state_t*)callback_data;
   rc_client_t* client = load_state->client;
   rc_api_resolve_hash_response_t resolve_hash_response;
+  settings_t *settings = config_get_ptr();
   int outstanding_requests;
   const char* error_message;
   int result;
@@ -2144,14 +2148,14 @@ static void rc_client_identify_game_callback(const rc_api_server_response_t* ser
 
   result = rc_api_process_resolve_hash_server_response(&resolve_hash_response, server_response);
   error_message = rc_client_server_error_message(&result, server_response->http_status_code, &resolve_hash_response.response);
-
-  if (error_message) {
+  if (error_message && settings->uints.cheevos_custom_game_id <= 0) {
     rc_client_end_load_state(load_state);
     rc_client_load_error(load_state, result, error_message);
   }
   else {
     /* hash exists outside the load state - always update it */
-    load_state->hash->game_id = resolve_hash_response.game_id;
+    uint custom_id = settings->uints.cheevos_custom_game_id;
+    load_state->hash->game_id = custom_id ? custom_id : resolve_hash_response.game_id;
     RC_CLIENT_LOG_INFO_FORMATTED(client, "Identified game: %u (%s)", load_state->hash->game_id, load_state->hash->hash);
 
     /* have to call end_load_state after updating hash in case the load_state gets free'd */

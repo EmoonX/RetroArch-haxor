@@ -11267,14 +11267,14 @@ unsigned menu_displaylist_build_list(
          {
             menu_displaylist_build_info_selective_t build_list[] = {
                {MENU_ENUM_LABEL_REWIND_ENABLE,           PARSE_ONLY_BOOL, true},
-               {MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAMEID,   PARSE_ONLY_UINT, 0},
+               {MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID,   PARSE_ONLY_UINT, 0},
             };
 
             for (i = 0; i < ARRAY_SIZE(build_list); i++)
             {
                switch (build_list[i].enum_idx)
                {
-                  case MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAMEID:
+                  case MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID:
                      build_list[i].checked = true;
                   default:
                }

@@ -2513,7 +2513,7 @@ static struct config_uint_setting *populate_settings_uint(
    SETTING_UINT("cheevos_visibility_summary",    &settings->uints.cheevos_visibility_summary, true, DEFAULT_CHEEVOS_VISIBILITY_SUMMARY, false);
 
    /* Achievements (Extra) */
-   SETTING_UINT("cheevos_custom_gameid",    &settings->uints.cheevos_custom_gameid, true, DEFAULT_CHEEVOS_CUSTOM_GAMEID, false);
+   SETTING_UINT("cheevos_custom_game_id",    &settings->uints.cheevos_custom_game_id, true, DEFAULT_CHEEVOS_CUSTOM_GAME_ID, false);
 #endif
    SETTING_UINT("accessibility_narrator_speech_speed", &settings->uints.accessibility_narrator_speech_speed, true, DEFAULT_ACCESSIBILITY_NARRATOR_SPEECH_SPEED, false);
    SETTING_UINT("ai_service_mode",              &settings->uints.ai_service_mode,            true, DEFAULT_AI_SERVICE_MODE, false);

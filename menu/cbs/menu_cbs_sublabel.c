@@ -329,7 +329,7 @@ DEFAULT_SUBLABEL_MACRO(action_bind_sublabel_cheevos_visibility_progress_tracker,
 
 /* Achievements (Extra) */
 DEFAULT_SUBLABEL_MACRO(action_bind_sublabel_cheevos_extra_settings, MENU_ENUM_SUBLABEL_CHEEVOS_EXTRA_SETTINGS)
-DEFAULT_SUBLABEL_MACRO(action_bind_sublabel_cheevos_custom_gameid, MENU_ENUM_SUBLABEL_CHEEVOS_CUSTOM_GAMEID)
+DEFAULT_SUBLABEL_MACRO(action_bind_sublabel_cheevos_custom_game_id, MENU_ENUM_SUBLABEL_CHEEVOS_CUSTOM_GAME_ID)
 
 #endif
 DEFAULT_SUBLABEL_MACRO(action_bind_sublabel_menu_views_settings_list,      MENU_ENUM_SUBLABEL_MENU_VIEWS_SETTINGS)
@@ -4765,8 +4765,8 @@ int menu_cbs_init_bind_sublabel(menu_file_list_cbs_t *cbs,
             break;
          
          /* RetroAchievements (Extra) */
-         case MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAMEID:
-            BIND_ACTION_SUBLABEL(cbs, action_bind_sublabel_cheevos_custom_gameid);
+         case MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID:
+            BIND_ACTION_SUBLABEL(cbs, action_bind_sublabel_cheevos_custom_game_id);
             break;
 #endif
          case MENU_ENUM_LABEL_SETTINGS:

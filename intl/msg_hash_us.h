@@ -10166,11 +10166,11 @@ MSG_HASH(
 /* Quick Menu > Achievements (Extra) */
 
 MSG_HASH(
-   MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAMEID,
+   MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAME_ID,
    "Custom RetroAchievements Game ID"
    )
 MSG_HASH(
-   MENU_ENUM_SUBLABEL_CHEEVOS_CUSTOM_GAMEID,
+   MENU_ENUM_SUBLABEL_CHEEVOS_CUSTOM_GAME_ID,
    "Allow using a custom ID for games with unmatching RetroAchievements hashes. Achievements will be loaded based on the game said ID points to (i.e https://retroachievements.org/game/<id>)."
    )
 

@@ -3431,8 +3431,8 @@ MSG_HASH(
    "cheevos_extra_settings"
    )
 MSG_HASH(
-   MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAMEID,
-   "cheevos_custom_gameid"
+   MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID,
+   "cheevos_custom_game_id"
    )
 MSG_HASH(
    MENU_ENUM_LABEL_FRAME_TIME_COUNTER_SETTINGS,

@@ -370,7 +370,7 @@ typedef struct settings
       unsigned cheevos_visibility_summary;
 
       /* Achievements (Extra) */
-      unsigned cheevos_custom_gameid;
+      unsigned cheevos_custom_game_id;
    } uints;
 
    struct

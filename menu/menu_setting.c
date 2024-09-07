@@ -22005,10 +22005,10 @@ static bool setting_append_list(
 
          CONFIG_UINT(
             list, list_info,
-            &settings->uints.cheevos_custom_gameid,
-            MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAMEID,
-            MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAMEID,
-            DEFAULT_CHEEVOS_CUSTOM_GAMEID,
+            &settings->uints.cheevos_custom_game_id,
+            MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID,
+            MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAME_ID,
+            DEFAULT_CHEEVOS_CUSTOM_GAME_ID,
             &group_info,
             &subgroup_info,
             parent_group,
