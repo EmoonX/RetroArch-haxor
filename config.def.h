@@ -206,6 +206,7 @@
 #define DEFAULT_CHEEVOS_VISIBILITY_PROGRESS_TRACKER true
 
 /* Achievements (Extra) */
+#define DEFAULT_CHEEVOS_EXTRA_ENABLE false
 #define DEFAULT_CHEEVOS_CUSTOM_GAME_ID 0
 #endif
 

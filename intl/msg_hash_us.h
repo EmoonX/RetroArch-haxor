@@ -10166,6 +10166,14 @@ MSG_HASH(
 /* Quick Menu > Achievements (Extra) */
 
 MSG_HASH(
+   MENU_ENUM_LABEL_VALUE_CHEEVOS_EXTRA_ENABLE,
+   "Unofficial Achievements Settings"
+   )
+MSG_HASH(
+   MENU_ENUM_SUBLABEL_CHEEVOS_EXTRA_ENABLE,
+   "Enable unofficial RetroAchievements-related settings."
+   )
+MSG_HASH(
    MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAME_ID,
    "Custom RetroAchievements Game ID"
    )

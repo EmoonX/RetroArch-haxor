@@ -922,6 +922,9 @@ typedef struct settings
       bool cheevos_visibility_lboard_trackers;
       bool cheevos_visibility_progress_tracker;
 
+      /* Achievements (Extra) */
+      bool cheevos_extra_enable;
+
       /* Camera */
       bool camera_allow;
 
