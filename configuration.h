@@ -368,6 +368,9 @@ typedef struct settings
 
       unsigned cheevos_appearance_anchor;
       unsigned cheevos_visibility_summary;
+
+      /* Achievements (Extra) */
+      unsigned cheevos_custom_gameid;
    } uints;
 
    struct

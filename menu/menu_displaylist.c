@@ -11265,26 +11265,18 @@ unsigned menu_displaylist_build_list(
          break;
       case DISPLAYLIST_CHEEVOS_EXTRA_SETTINGS_LIST:
          {
-            bool rewind_enable            = settings->bools.rewind_enable;
             menu_displaylist_build_info_selective_t build_list[] = {
                {MENU_ENUM_LABEL_REWIND_ENABLE,           PARSE_ONLY_BOOL, true},
-               {MENU_ENUM_LABEL_REWIND_GRANULARITY,      PARSE_ONLY_UINT, false},
-               {MENU_ENUM_LABEL_REWIND_BUFFER_SIZE,      PARSE_ONLY_SIZE, false},
-               {MENU_ENUM_LABEL_REWIND_BUFFER_SIZE_STEP, PARSE_ONLY_UINT, false},
+               {MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAMEID,   PARSE_ONLY_UINT, 0},
             };
 
             for (i = 0; i < ARRAY_SIZE(build_list); i++)
             {
                switch (build_list[i].enum_idx)
                {
-                  case MENU_ENUM_LABEL_REWIND_GRANULARITY:
-                  case MENU_ENUM_LABEL_REWIND_BUFFER_SIZE:
-                  case MENU_ENUM_LABEL_REWIND_BUFFER_SIZE_STEP:
-                     if (rewind_enable)
-                        build_list[i].checked = true;
-                     break;
+                  case MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAMEID:
+                     build_list[i].checked = true;
                   default:
-                     break;
                }
             }
 

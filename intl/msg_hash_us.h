@@ -10163,6 +10163,17 @@ MSG_HASH(
    "Achievements can't be activated with this core"
 )
 
+/* Quick Menu > Achievements (Extra) */
+
+MSG_HASH(
+   MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAMEID,
+   "Custom RetroAchievements Game ID"
+   )
+MSG_HASH(
+   MENU_ENUM_SUBLABEL_CHEEVOS_CUSTOM_GAMEID,
+   "Allow using a custom ID for games with unmatching RetroAchievements hashes. Achievements will be loaded based on the game said ID points to (i.e https://retroachievements.org/game/<id>)."
+   )
+
 /* Quick Menu > Information */
 
 MSG_HASH(
