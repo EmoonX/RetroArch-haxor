@@ -12,6 +12,7 @@
 #include "rcheevos/rc_internal.h"
 
 #include "configuration.h"
+#include "playlist.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -2135,6 +2136,10 @@ static void rc_client_identify_game_callback(const rc_api_server_response_t* ser
   const char* error_message;
   int result;
 
+  playlist_t *playlist = playlist_get_cached();
+  unsigned idx = 0;    // TODO?
+  unsigned custom_id = playlist_get_cheevos_custom_game_id(playlist, idx);
+
   result = rc_client_end_async(client, &load_state->async_handle);
   if (result) {
     if (result != RC_CLIENT_ASYNC_DESTROYED) {
@@ -2148,13 +2153,12 @@ static void rc_client_identify_game_callback(const rc_api_server_response_t* ser
 
   result = rc_api_process_resolve_hash_server_response(&resolve_hash_response, server_response);
   error_message = rc_client_server_error_message(&result, server_response->http_status_code, &resolve_hash_response.response);
-  if (error_message && settings->uints.cheevos_custom_game_id <= 0) {
+  if (error_message && custom_id <= 0) {
     rc_client_end_load_state(load_state);
     rc_client_load_error(load_state, result, error_message);
   }
   else {
     /* hash exists outside the load state - always update it */
-    uint custom_id = settings->uints.cheevos_custom_game_id;
     load_state->hash->game_id = custom_id ? custom_id : resolve_hash_response.game_id;
     RC_CLIENT_LOG_INFO_FORMATTED(client, "Identified game: %u (%s)", load_state->hash->game_id, load_state->hash->hash);
 

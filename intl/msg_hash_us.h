@@ -14635,6 +14635,10 @@ MSG_HASH(
    "Rename Title"
    )
 MSG_HASH(
+   MSG_INPUT_CHEEVOS_CUSTOM_GAME_ID,
+   "Custom RetroAchievements Game ID"
+   )
+MSG_HASH(
    MSG_INTERFACE,
    "Interface"
    )

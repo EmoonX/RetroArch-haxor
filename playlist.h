@@ -118,6 +118,7 @@ struct playlist_entry
    char *core_name;
    char *db_name;
    char *crc32;
+   char *cheevos_custom_game_id;
    char *subsystem_ident;
    char *subsystem_name;
    char *runtime_str;
@@ -370,6 +371,10 @@ void playlist_get_crc32(playlist_t *playlist, size_t idx,
 /* If db_name is empty, 'returns' playlist file basename */
 void playlist_get_db_name(playlist_t *playlist, size_t idx,
       const char **db_name);
+
+/* Returns custom RetroAchievements game ID
+ * if defined by user, or 0 if none */
+unsigned playlist_get_cheevos_custom_game_id(playlist_t *playlist, size_t idx);
 
 const char *playlist_get_default_core_path(playlist_t *playlist);
 const char *playlist_get_default_core_name(playlist_t *playlist);

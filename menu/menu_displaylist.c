@@ -11284,7 +11284,7 @@ unsigned menu_displaylist_build_list(
                }
             }
 
-            for (i = 0; i < ARRAY_SIZE(build_list); i++)
+            for (i = 0; i < ARRAY_SIZE(build_list) - 1; i++)
             {
                if (!build_list[i].checked && !include_everything)
                   continue;
@@ -11294,6 +11294,11 @@ unsigned menu_displaylist_build_list(
                         false) == 0)
                   count++;
             }
+            menu_entries_append(list,
+               msg_hash_to_str(MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAME_ID),
+               msg_hash_to_str(MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID),
+               MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID,
+               FILE_TYPE_PLAYLIST_ENTRY, 0, 0, NULL);
          }
          break;
       case DISPLAYLIST_FRAME_THROTTLE_SETTINGS_LIST:

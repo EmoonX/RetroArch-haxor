@@ -3241,6 +3241,29 @@ static void menu_input_st_string_cb_rename_entry(void *userdata,
    menu_input_dialog_end();
 }
 
+static void menu_input_st_string_cb_cheevos_custom_game_id(void *userdata,
+      const char *str)
+{
+   if (str && *str)
+   {
+      const char        *cheevos_custom_game_id    = menu_input_dialog_get_buffer();
+
+      if (!string_is_empty(cheevos_custom_game_id))
+      {
+         struct playlist_entry entry = {0};
+         struct menu_state *menu_st   = menu_state_get_ptr();
+         unsigned idx                 = menu_st->input_dialog_kb_idx;
+
+         /* the update function reads our entry as const,
+          * so these casts are safe */
+         entry.cheevos_custom_game_id = (char*)cheevos_custom_game_id;
+         command_playlist_update_write(NULL, idx, &entry);
+      }
+   }
+
+   menu_input_dialog_end();
+}
+
 static void menu_input_st_string_cb_disable_kiosk_mode(void *userdata,
       const char *str)
 {
@@ -3628,6 +3651,10 @@ DEFAULT_ACTION_DIALOG_START(action_ok_rename_entry,
    msg_hash_to_str(MSG_INPUT_RENAME_ENTRY),
    (unsigned)entry_idx,
    menu_input_st_string_cb_rename_entry)
+DEFAULT_ACTION_DIALOG_START(action_ok_cheevos_custom_game_id,
+   msg_hash_to_str(MSG_INPUT_CHEEVOS_CUSTOM_GAME_ID),
+   (unsigned)entry_idx,
+   menu_input_st_string_cb_cheevos_custom_game_id)
 
 
 static int generic_action_ok_remap_file_operation(const char *path,
@@ -8951,6 +8978,7 @@ static int menu_cbs_init_bind_ok_compare_label(menu_file_list_cbs_t *cbs,
          {MENU_ENUM_LABEL_FRAME_TIME_COUNTER_SETTINGS,         action_ok_frame_time_counter_list},
          {MENU_ENUM_LABEL_REWIND_SETTINGS,                     action_ok_rewind_list},
          {MENU_ENUM_LABEL_CHEEVOS_EXTRA_SETTINGS,              action_ok_cheevos_extra_list},
+         {MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID,              action_ok_cheevos_custom_game_id},
          {MENU_ENUM_LABEL_ONSCREEN_DISPLAY_SETTINGS,           action_ok_onscreen_display_list},
          {MENU_ENUM_LABEL_ONSCREEN_NOTIFICATIONS_SETTINGS,     action_ok_onscreen_notifications_list},
          {MENU_ENUM_LABEL_ONSCREEN_NOTIFICATIONS_VIEWS_SETTINGS,action_ok_onscreen_notifications_views_list},

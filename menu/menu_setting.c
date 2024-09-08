@@ -22019,22 +22019,22 @@ static bool setting_append_list(
             SD_FLAG_NONE
          );
 
-         CONFIG_UINT(
-            list, list_info,
-            &settings->uints.cheevos_custom_game_id,
-            MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID,
-            MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAME_ID,
-            DEFAULT_CHEEVOS_CUSTOM_GAME_ID,
-            &group_info,
-            &subgroup_info,
-            parent_group,
-            general_write_handler,
-            general_read_handler
-         );
-         (*list)[list_info->index - 1].action_ok = &setting_action_ok_uint;
-         menu_settings_list_current_add_range(list, list_info, 0, 99999, 1, true, true);
-         SETTINGS_DATA_LIST_CURRENT_ADD_FLAGS(list, list_info, SD_FLAG_ALLOW_INPUT);
-         SETTINGS_DATA_LIST_CURRENT_ADD_FLAGS(list, list_info, SD_FLAG_ADVANCED);
+         // CONFIG_UINT(
+         //    list, list_info,
+         //    &settings->uints.cheevos_custom_game_id,
+         //    MENU_ENUM_LABEL_CHEEVOS_CUSTOM_GAME_ID,
+         //    MENU_ENUM_LABEL_VALUE_CHEEVOS_CUSTOM_GAME_ID,
+         //    DEFAULT_CHEEVOS_CUSTOM_GAME_ID,
+         //    &group_info,
+         //    &subgroup_info,
+         //    parent_group,
+         //    general_write_handler,
+         //    general_read_handler
+         // );
+         // (*list)[list_info->index - 1].action_ok = &setting_action_ok_uint;
+         // menu_settings_list_current_add_range(list, list_info, 0, 99999, 1, true, true);
+         // SETTINGS_DATA_LIST_CURRENT_ADD_FLAGS(list, list_info, SD_FLAG_ALLOW_INPUT);
+         // SETTINGS_DATA_LIST_CURRENT_ADD_FLAGS(list, list_info, SD_FLAG_ADVANCED);
 
          END_SUB_GROUP(list, list_info, parent_group);
          END_GROUP(list, list_info, parent_group);

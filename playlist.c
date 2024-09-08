@@ -41,7 +41,7 @@
 #endif
 
 #ifndef PLAYLIST_ENTRIES
-#define PLAYLIST_ENTRIES 6
+#define PLAYLIST_ENTRIES 7    /* 6 + cheevos_custom_game_id */
 #endif
 
 #define WINDOWS_PATH_DELIMITER '\\'
@@ -585,6 +585,8 @@ static void playlist_free_entry(struct playlist_entry *entry)
       free(entry->db_name);
    if (entry->crc32)
       free(entry->crc32);
+   if (entry->cheevos_custom_game_id)
+      free(entry->cheevos_custom_game_id);
    if (entry->subsystem_ident)
       free(entry->subsystem_ident);
    if (entry->subsystem_name)
@@ -598,29 +600,30 @@ static void playlist_free_entry(struct playlist_entry *entry)
    if (entry->path_id)
       playlist_path_id_free(entry->path_id);
 
-   entry->path               = NULL;
-   entry->label              = NULL;
-   entry->core_path          = NULL;
-   entry->core_name          = NULL;
-   entry->db_name            = NULL;
-   entry->crc32              = NULL;
-   entry->subsystem_ident    = NULL;
-   entry->subsystem_name     = NULL;
-   entry->runtime_str        = NULL;
-   entry->last_played_str    = NULL;
-   entry->subsystem_roms     = NULL;
-   entry->path_id            = NULL;
-   entry->entry_slot         = 0;
-   entry->runtime_status     = PLAYLIST_RUNTIME_UNKNOWN;
-   entry->runtime_hours      = 0;
-   entry->runtime_minutes    = 0;
-   entry->runtime_seconds    = 0;
-   entry->last_played_year   = 0;
-   entry->last_played_month  = 0;
-   entry->last_played_day    = 0;
-   entry->last_played_hour   = 0;
-   entry->last_played_minute = 0;
-   entry->last_played_second = 0;
+   entry->path                   = NULL;
+   entry->label                  = NULL;
+   entry->core_path              = NULL;
+   entry->core_name              = NULL;
+   entry->db_name                = NULL;
+   entry->crc32                  = NULL;
+   entry->cheevos_custom_game_id = NULL;
+   entry->subsystem_ident        = NULL;
+   entry->subsystem_name         = NULL;
+   entry->runtime_str            = NULL;
+   entry->last_played_str        = NULL;
+   entry->subsystem_roms         = NULL;
+   entry->path_id                = NULL;
+   entry->entry_slot             = 0;
+   entry->runtime_status         = PLAYLIST_RUNTIME_UNKNOWN;
+   entry->runtime_hours          = 0;
+   entry->runtime_minutes        = 0;
+   entry->runtime_seconds        = 0;
+   entry->last_played_year       = 0;
+   entry->last_played_month      = 0;
+   entry->last_played_day        = 0;
+   entry->last_played_hour       = 0;
+   entry->last_played_minute     = 0;
+   entry->last_played_second     = 0;
 }
 
 /**
@@ -811,6 +814,15 @@ void playlist_update(playlist_t *playlist, size_t idx,
       if (entry->crc32)
          free(entry->crc32);
       entry->crc32       = strdup(update_entry->crc32);
+      playlist->modified = true;
+   }
+
+   if (update_entry->cheevos_custom_game_id &&
+         (update_entry->cheevos_custom_game_id != entry->cheevos_custom_game_id))
+   {
+      if (entry->cheevos_custom_game_id)
+         free(entry->cheevos_custom_game_id);
+      entry->cheevos_custom_game_id       = strdup(update_entry->cheevos_custom_game_id);
       playlist->modified = true;
    }
 }
@@ -1431,6 +1443,12 @@ bool playlist_push(playlist_t *playlist,
          playlist->entries[i].db_name     = strdup(entry->db_name);
          entry_updated                    = true;
       }
+      if (     !playlist->entries[i].cheevos_custom_game_id 
+            && !string_is_empty(entry->cheevos_custom_game_id))
+      {
+         playlist->entries[i].cheevos_custom_game_id  = strdup(entry->cheevos_custom_game_id);
+         entry_updated                                = true;
+      }
 
       /* If top entry, we don't want to push a new entry since
        * the top and the entry to be pushed are the same. */
@@ -1473,28 +1491,29 @@ bool playlist_push(playlist_t *playlist,
       memmove(playlist->entries + 1, playlist->entries,
             len * sizeof(struct playlist_entry));
 
-      playlist->entries[0].path               = NULL;
-      playlist->entries[0].label              = NULL;
-      playlist->entries[0].core_path          = NULL;
-      playlist->entries[0].core_name          = NULL;
-      playlist->entries[0].db_name            = NULL;
-      playlist->entries[0].crc32              = NULL;
-      playlist->entries[0].subsystem_ident    = NULL;
-      playlist->entries[0].subsystem_name     = NULL;
-      playlist->entries[0].runtime_str        = NULL;
-      playlist->entries[0].last_played_str    = NULL;
-      playlist->entries[0].subsystem_roms     = NULL;
-      playlist->entries[0].path_id            = NULL;
-      playlist->entries[0].runtime_status     = PLAYLIST_RUNTIME_UNKNOWN;
-      playlist->entries[0].runtime_hours      = 0;
-      playlist->entries[0].runtime_minutes    = 0;
-      playlist->entries[0].runtime_seconds    = 0;
-      playlist->entries[0].last_played_year   = 0;
-      playlist->entries[0].last_played_month  = 0;
-      playlist->entries[0].last_played_day    = 0;
-      playlist->entries[0].last_played_hour   = 0;
-      playlist->entries[0].last_played_minute = 0;
-      playlist->entries[0].last_played_second = 0;
+      playlist->entries[0].path                    = NULL;
+      playlist->entries[0].label                   = NULL;
+      playlist->entries[0].core_path               = NULL;
+      playlist->entries[0].core_name               = NULL;
+      playlist->entries[0].db_name                 = NULL;
+      playlist->entries[0].crc32                   = NULL;
+      playlist->entries[0].cheevos_custom_game_id  = NULL;
+      playlist->entries[0].subsystem_ident         = NULL;
+      playlist->entries[0].subsystem_name          = NULL;
+      playlist->entries[0].runtime_str             = NULL;
+      playlist->entries[0].last_played_str         = NULL;
+      playlist->entries[0].subsystem_roms          = NULL;
+      playlist->entries[0].path_id                 = NULL;
+      playlist->entries[0].runtime_status          = PLAYLIST_RUNTIME_UNKNOWN;
+      playlist->entries[0].runtime_hours           = 0;
+      playlist->entries[0].runtime_minutes         = 0;
+      playlist->entries[0].runtime_seconds         = 0;
+      playlist->entries[0].last_played_year        = 0;
+      playlist->entries[0].last_played_month       = 0;
+      playlist->entries[0].last_played_day         = 0;
+      playlist->entries[0].last_played_hour        = 0;
+      playlist->entries[0].last_played_minute      = 0;
+      playlist->entries[0].last_played_second      = 0;
 
       if (!string_is_empty(path_id->real_path))
          playlist->entries[0].path            = strdup(path_id->real_path);
@@ -1504,19 +1523,21 @@ bool playlist_push(playlist_t *playlist,
       playlist->entries[0].entry_slot         = entry->entry_slot;
 
       if (!string_is_empty(entry->label))
-         playlist->entries[0].label           = strdup(entry->label);
+         playlist->entries[0].label                   = strdup(entry->label);
       if (!string_is_empty(real_core_path))
-         playlist->entries[0].core_path       = strdup(real_core_path);
+         playlist->entries[0].core_path               = strdup(real_core_path);
       if (!string_is_empty(core_name))
-         playlist->entries[0].core_name       = strdup(core_name);
+         playlist->entries[0].core_name               = strdup(core_name);
       if (!string_is_empty(entry->db_name))
-         playlist->entries[0].db_name         = strdup(entry->db_name);
+         playlist->entries[0].db_name                 = strdup(entry->db_name);
       if (!string_is_empty(entry->crc32))
-         playlist->entries[0].crc32           = strdup(entry->crc32);
+         playlist->entries[0].crc32                   = strdup(entry->crc32);
+      if (!string_is_empty(entry->cheevos_custom_game_id))
+         playlist->entries[0].cheevos_custom_game_id  = strdup(entry->cheevos_custom_game_id);
       if (!string_is_empty(entry->subsystem_ident))
-         playlist->entries[0].subsystem_ident = strdup(entry->subsystem_ident);
+         playlist->entries[0].subsystem_ident         = strdup(entry->subsystem_ident);
       if (!string_is_empty(entry->subsystem_name))
-         playlist->entries[0].subsystem_name  = strdup(entry->subsystem_name);
+         playlist->entries[0].subsystem_name          = strdup(entry->subsystem_name);
 
       if (entry->subsystem_roms)
       {
@@ -1748,7 +1769,9 @@ void playlist_write_file(playlist_t *playlist)
                playlist->entries[i].core_path ? playlist->entries[i].core_path : "",
                playlist->entries[i].core_name ? playlist->entries[i].core_name : "",
                playlist->entries[i].crc32     ? playlist->entries[i].crc32     : "",
-               playlist->entries[i].db_name   ? playlist->entries[i].db_name   : ""
+               playlist->entries[i].db_name   ? playlist->entries[i].db_name   : "",
+               playlist->entries[i].cheevos_custom_game_id ?
+                     playlist->entries[i].cheevos_custom_game_id : ""
                );
 
       /* Add metadata lines
@@ -2003,6 +2026,14 @@ void playlist_write_file(playlist_t *playlist)
          rjsonwriter_raw(writer, ":", 1);
          rjsonwriter_raw(writer, " ", 1);
          rjsonwriter_add_string(writer, playlist->entries[i].db_name);
+         rjsonwriter_raw(writer, ",", 1);
+
+         rjsonwriter_raw(writer, "\n", 1);
+         rjsonwriter_add_spaces(writer, 6);
+         rjsonwriter_add_string(writer, "cheevos_custom_game_id");
+         rjsonwriter_raw(writer, ":", 1);
+         rjsonwriter_raw(writer, " ", 1);
+         rjsonwriter_add_string(writer, playlist->entries[i].cheevos_custom_game_id);
 
          if (!string_is_empty(playlist->entries[i].subsystem_ident))
          {
@@ -2429,6 +2460,8 @@ static bool JSONObjectMemberHandler(void *context, const char *pValue, size_t le
                         pCtx->current_string_val = &pCtx->current_entry->core_path;
                      else if (string_is_equal(pValue, "crc32"))
                         pCtx->current_string_val = &pCtx->current_entry->crc32;
+                     else if (string_is_equal(pValue, "cheevos_custom_game_id"))
+                        pCtx->current_string_val = &pCtx->current_entry->cheevos_custom_game_id;
                      break;
                case 'd':
                      if (string_is_equal(pValue, "db_name"))
@@ -2701,27 +2734,31 @@ static bool playlist_read_file(playlist_t *playlist)
 
             /* path */
             if (!string_is_empty(line_buf[0]))
-               entry->path      = strdup(line_buf[0]);
+               entry->path                   = strdup(line_buf[0]);
 
             /* label */
             if (!string_is_empty(line_buf[1]))
-               entry->label     = strdup(line_buf[1]);
+               entry->label                  = strdup(line_buf[1]);
 
             /* core_path */
             if (!string_is_empty(line_buf[2]))
-               entry->core_path = strdup(line_buf[2]);
+               entry->core_path              = strdup(line_buf[2]);
 
             /* core_name */
             if (!string_is_empty(line_buf[3]))
-               entry->core_name = strdup(line_buf[3]);
+               entry->core_name              = strdup(line_buf[3]);
 
             /* crc32 */
             if (!string_is_empty(line_buf[4]))
-               entry->crc32     = strdup(line_buf[4]);
+               entry->crc32                  = strdup(line_buf[4]);
 
             /* db_name */
             if (!string_is_empty(line_buf[5]))
-               entry->db_name   = strdup(line_buf[5]);
+               entry->db_name                = strdup(line_buf[5]);
+
+            /* cheevos_custom_game_id */
+            if (!string_is_empty(line_buf[6]))
+               entry->cheevos_custom_game_id = strdup(line_buf[6]);
          }
          /* If fewer than 'PLAYLIST_ENTRIES' lines were
           * read, then this is metadata */
@@ -3291,6 +3328,17 @@ void playlist_get_db_name(playlist_t *playlist, size_t idx,
              *db_name = core_info->databases;
        }
    }
+}
+
+unsigned playlist_get_cheevos_custom_game_id(playlist_t *playlist, size_t idx)
+{
+   if (!playlist || idx >= RBUF_LEN(playlist->entries))
+      return 0;
+   
+   if (!playlist->entries[idx].cheevos_custom_game_id)
+      return 0;
+
+   return atoi(playlist->entries[idx].cheevos_custom_game_id);
 }
 
 const char *playlist_get_default_core_path(playlist_t *playlist)
